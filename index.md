@@ -23,19 +23,54 @@ title: Blog
 </section>
 
 {% if site.posts.size > 5 %}
-<section class="archive-posts">
-  <h3>Older Posts</h3>
-  <ul class="archive-list">
-    {% for post in site.posts offset:5 limit:5 %}
-      <li class="archive-item">
-        <div class="archive-main">
-          <a href="{{ post.url | relative_url }}" class="archive-title"><span class="archive-title-text">{{ post.title }}</span>{% if post.favorite %} <span class="fav-star" title="Favorite">&#9733;</span>{% endif %}</a>
-        </div>
-        <time class="archive-date" datetime="{{ post.date | date_to_xmlschema }}">{{ post.date | date: "%b %d, %Y" }}</time>
-      </li>
-    {% endfor %}
-  </ul>
-</section>
+<div id="more-posts-list"></div>
+
+{% for post in site.posts offset:5 %}
+<template class="more-post">
+  <hr class="post-divider" />
+  <article class="full-post">
+    <div class="post-content">
+      <h2 class="article-title">
+        <a href="{{ post.url | relative_url }}">{{ post.title }}</a>
+      </h2>
+
+      <p class="post-meta">
+        <a href="{{ post.url | relative_url }}"><time datetime="{{ post.date | date_to_xmlschema }}">{{ post.date | date: "%B %-d, %Y" }} &middot; {{ post.date | date: "%A" }}</time></a>
+      </p>
+
+      {{ post.content }}
+    </div>
+  </article>
+</template>
+{% endfor %}
+
+<p class="show-more-wrap"><button type="button" id="show-more" class="show-more" hidden>Show 10 more posts</button></p>
+
+<script>
+(function () {
+  var STEP = 10;
+  var list = document.getElementById('more-posts-list');
+  var btn = document.getElementById('show-more');
+  if (!list || !btn || !('content' in document.createElement('template'))) return;
+  var items = Array.prototype.slice.call(document.querySelectorAll('template.more-post'));
+  var shown = 0;
+  btn.hidden = items.length === 0;
+  function label() {
+    var left = items.length - shown;
+    if (left <= 0) { btn.hidden = true; return; }
+    var n = Math.min(STEP, left);
+    btn.textContent = 'Show ' + n + ' more post' + (n === 1 ? '' : 's');
+  }
+  btn.addEventListener('click', function () {
+    items.slice(shown, shown + STEP).forEach(function (t) {
+      list.appendChild(document.importNode(t.content, true));
+    });
+    shown = Math.min(shown + STEP, items.length);
+    label();
+  });
+  label();
+})();
+</script>
 {% endif %}
 
 <div class="blog-archive-link">
