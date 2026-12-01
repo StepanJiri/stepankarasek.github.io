@@ -708,8 +708,34 @@ flex: 1 1 auto;
 min-width: 0;
 }
 
+.show-more-wrap {
+margin: 1.5rem 0 0;
+}
+
+.show-more {
+font: inherit;
+font-size: 1rem;
+cursor: pointer;
+color: var(--fg);
+background: none;
+border: 1px solid var(--border);
+border-radius: 8px;
+padding: 0.55rem 1rem;
+}
+
+.show-more:hover {
+color: var(--accent);
+border-color: var(--accent);
+}
+
+.archive-posts[hidden],
+.archive-item[hidden],
+.show-more[hidden] {
+display: none;
+}
+
 .blog-archive-link {
-margin-top: 2rem;
+margin-top: 1rem;
 padding: 1rem 0 0;
 text-align: left;
 }
