@@ -7,10 +7,7 @@ permalink: /portfolio/
 Hi, my name is Štěpán Jiří Karásek. Here is some of the work I have done.  
   
 ## Rubicon Revisited  
-[Rubicon Revisited](https://rubiconrevisited.com) is my brand.   
-  
-### Social  
-### I make videos that I upload to [YouTube](https://www.youtube.com/@RubiconRevisited) or sometimes to [Exquisite.tube](https://exquisite.tube/a/sjk/videos), but my main work is on YouTube. I try to make a video every week. In the videos, I speak about stuff that I find interesting, just like on this website.   
+I make videos that I upload to [YouTube](https://www.youtube.com/@RubiconRevisited) or sometimes to [Exquisite.tube](https://exquisite.tube/a/sjk/videos), but my main work is on YouTube. I try to make a video every week. In the videos, I speak about stuff that I find interesting, just like on this website.   
   
 [Mastodon](https://mastodon.social/@StepanJiriKarasek) is my social platform of choice. I also have [Instagram](https://www.instagram.com/rubicon_revisited/), and I am not very proud of that. I also offer a [podcast](https://rubiconrevisited.com/podcast) hosted by [RSS.com](https://RSS.com). Here I upload audio-only versions of my long videos from YouTube. I want to do much more with the podcast in the future.  
   
