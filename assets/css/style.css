@@ -711,14 +711,15 @@ min-width: 0;
 
 .show-more-wrap {
 margin: 1.5rem 0 0;
+text-align: center;
 }
 
 .show-more {
 font: inherit;
-font-size: 1.4rem;
+font-size: 1rem;
 font-weight: 700;
 cursor: pointer;
-color: var(--accent);
+color: var(--fg);
 background: none;
 border: 0;
 padding: 0;
@@ -735,13 +736,22 @@ display: none;
 }
 
 .blog-archive-link {
-margin-top: 1rem;
-padding: 1rem 0 0;
+margin-top: 1.5rem;
+padding: 0;
 text-align: center;
 }
 
+.blog-archive-link::before {
+content: "";
+display: block;
+height: 3px;
+border-radius: 999px;
+background: var(--muted);
+margin-bottom: 1.5rem;
+}
+
 .blog-archive-link a {
-color: var(--fg);
+color: var(--accent);
 font-weight: 600;
 font-size: 1.4rem;
 text-decoration: none;
