@@ -834,7 +834,12 @@ flex: 1 1 10rem;
 display: flex;
 justify-content: space-between;
 gap: 1.5rem;
-margin-top: 2.5rem;
+margin-top: 2rem;
+}
+
+/* the line above Next post only appears once the links list is open */
+.post-links:not([hidden]) + .post-nav {
+margin-top: 1.5rem;
 padding-top: 1.25rem;
 border-top: 1px solid var(--border);
 }
