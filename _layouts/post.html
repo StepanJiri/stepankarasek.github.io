@@ -48,6 +48,30 @@ layout: default
 
   <div id="post-links" class="post-links" hidden></div>
 
+  {% assign all_posts = site.posts %}
+  {% for p in all_posts %}{% if p.url == page.url %}{% assign here = forloop.index0 %}{% endif %}{% endfor %}
+  {% if here != nil %}
+    {% assign older_i = here | plus: 1 %}
+    {% assign older_post = all_posts[older_i] %}
+    {% if here > 0 %}{% assign newer_i = here | minus: 1 %}{% assign newer_post = all_posts[newer_i] %}{% else %}{% assign newer_post = nil %}{% endif %}
+  {% endif %}
+  {% if older_post or newer_post %}
+  <nav class="post-nav" aria-label="More posts">
+    {% if newer_post %}
+    <a class="post-nav-link post-nav-prev" href="{{ newer_post.url | relative_url }}">
+      <span class="post-nav-label">&larr; Newer post</span>
+      <span class="post-nav-title">{{ newer_post.title }}</span>
+    </a>
+    {% endif %}
+    {% if older_post %}
+    <a class="post-nav-link post-nav-next" href="{{ older_post.url | relative_url }}">
+      <span class="post-nav-label">Next post &rarr;</span>
+      <span class="post-nav-title">{{ older_post.title }}</span>
+    </a>
+    {% endif %}
+  </nav>
+  {% endif %}
+
 </article>
 
 <script>
