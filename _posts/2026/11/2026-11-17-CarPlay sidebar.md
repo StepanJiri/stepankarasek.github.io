@@ -28,7 +28,7 @@ macOS 26 and iPadOS 26 introduced something similar to the floating sidebar. It 
  
 And BTW, we would have more horizontal space if they gave us one less island and removed the padding on the left.
  
-I made a [video](https://youtu.be/VoHn-JgZJWs?si=HwgnteCFfDxIxdFf) about this.
+I made a [video](https://youtu.be/VoHn-JgZJWs?si=HwgnteCFfDxIxdFf”Fundamental CarPlay elemnt doesn’t make sense”) about this.
  
 🇨🇿
 
