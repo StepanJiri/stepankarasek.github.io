@@ -828,3 +828,56 @@ width: 100%;
 flex: 1 1 10rem;
 }
 }
+
+/* ---------- Newer / next post ---------- */
+.post-nav {
+display: flex;
+justify-content: space-between;
+gap: 1.5rem;
+margin-top: 2.5rem;
+padding-top: 1.25rem;
+border-top: 1px solid var(--border);
+}
+
+.post-nav-link {
+display: flex;
+flex-direction: column;
+gap: 0.2rem;
+flex: 0 1 48%;
+min-width: 0;
+text-decoration: none;
+color: var(--fg);
+}
+
+.post-nav-next {
+margin-left: auto;
+text-align: right;
+}
+
+.post-nav-label {
+font-size: 0.9rem;
+color: var(--muted);
+}
+
+.post-nav-title {
+font-weight: 600;
+line-height: 1.3;
+display: -webkit-box;
+-webkit-line-clamp: 2;
+-webkit-box-orient: vertical;
+overflow: hidden;
+}
+
+.post-nav-link:hover .post-nav-label,
+.post-nav-link:hover .post-nav-title {
+color: var(--accent);
+}
+
+@media (max-width: 640px) {
+.post-nav {
+gap: 1rem;
+}
+.post-nav-link {
+flex-basis: 50%;
+}
+}
