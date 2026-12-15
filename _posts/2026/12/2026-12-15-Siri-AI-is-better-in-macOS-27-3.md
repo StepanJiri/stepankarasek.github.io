@@ -84,7 +84,7 @@ This way I was able to add most of the songs, but it was not a good experience. 
   
 This was a much better experience than a few weeks ago. Good job, Siri.  
   
-It's not perfect, though. I can't reorder the playlist with Siri. **"**I Can't Seem to Say Goodbye**"** is not on Apple Music in a Bob Dylan version, only by Jerry Lee Lewis, so Siri either couldn't find it or didn't want to add it. After I asked again, it was added, but at the end of the playlist rather than in its place in the order of the ++[setlist](https://www.bobdylan.com/date/2026-12-08-london-england-royal-festival-hall/)++. The same happened with "I Can Tell".  All the other songs were in the right order.  
+It's not perfect, though. I can't reorder the playlist with Siri. "I Can't Seem to Say Goodbye" is not on Apple Music in a Bob Dylan version, only by Jerry Lee Lewis, so Siri either couldn't find it or didn't want to add it. After I asked again, it was added, but at the end of the playlist rather than in its place in the order of the [setlist](https://www.bobdylan.com/date/2026-12-08-london-england-royal-festival-hall/). The same happened with "I Can Tell".  All the other songs were in the right order.  
   
 If it keeps getting better like this, I am happy with it.  
 
