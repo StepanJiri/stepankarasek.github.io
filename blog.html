@@ -24,7 +24,7 @@ permalink: /blog/
     <div class="archive-main">
       <a href="{{ post.url | relative_url }}" class="archive-title"><span class="archive-title-text">{{ post.title }}</span>{% if post.favorite %} <span class="fav-star" title="Favorite">&#9733;</span>{% endif %}</a>
     </div>
-    <time class="archive-date" datetime="{{ post.date | date_to_xmlschema }}">{{ post.date | date: "%b %d, %Y" }}</time>  </li>
+    <time class="archive-date" datetime="{{ post.date | date_to_xmlschema }}">{{ post.date | date: "%b %-d, %Y" }} &middot; {{ post.date | date: "%H:%M" }}</time>  </li>
   {% endfor %}
 </ul>
 
