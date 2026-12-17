@@ -130,5 +130,62 @@
   <!-- GoatCounter analytics -->
   <script data-goatcounter="https://rubicon.goatcounter.com/count"
           async src="//gc.zgo.at/count.js"></script>
+  <script>
+  // Safety net: turns links written with curly quotes around the title,
+  // like [text](https://example.com ”Title”), into real links.
+  (function () {
+    var RE = /\[([^\]\n]+)\]\((https?:\/\/[^\s)]+)\s+[\u201C\u201D\u201E\u201F"]([^)]*?)[\u201C\u201D\u201E\u201F"]\s*\)/;
+    function fixText(node) {
+      var m;
+      while (node && (m = RE.exec(node.nodeValue))) {
+        var before = node.nodeValue.slice(0, m.index);
+        var after = node.nodeValue.slice(m.index + m[0].length);
+        var a = document.createElement('a');
+        a.href = m[2];
+        a.title = m[3];
+        a.textContent = m[1];
+        var parent = node.parentNode;
+        var rest = document.createTextNode(after);
+        parent.insertBefore(document.createTextNode(before), node);
+        parent.insertBefore(a, node);
+        parent.insertBefore(rest, node);
+        parent.removeChild(node);
+        node = rest;
+      }
+    }
+    // the other way it can break: a link whose address swallowed the title
+    var BAD_HREF = /^\s*(https?:\/\/[^\s"\u201C\u201D\u201E\u201F]+)\s+[\u201C\u201D\u201E\u201F"]([^]*?)[\u201C\u201D\u201E\u201F"]\s*$/;
+    function fixLinks(scope) {
+      Array.prototype.forEach.call(scope.querySelectorAll('a[href]'), function (a) {
+        var m = BAD_HREF.exec(a.getAttribute('href'));
+        if (!m) return;
+        a.setAttribute('href', m[1]);
+        if (!a.getAttribute('title')) a.setAttribute('title', m[2]);
+      });
+    }
+    function scan(root) {
+      var scopes = root.querySelectorAll ? root.querySelectorAll('.post-content') : [];
+      if (root.classList && root.classList.contains('post-content')) scopes = [root];
+      Array.prototype.forEach.call(scopes, function (scope) {
+        fixLinks(scope);
+        var walker = document.createTreeWalker(scope, NodeFilter.SHOW_TEXT, {
+          acceptNode: function (n) {
+            if (n.nodeValue.indexOf('](') === -1) return NodeFilter.FILTER_REJECT;
+            return n.parentNode.closest('a, code, pre, script, style') ? NodeFilter.FILTER_REJECT : NodeFilter.FILTER_ACCEPT;
+          }
+        });
+        var list = [], n;
+        while ((n = walker.nextNode())) list.push(n);
+        list.forEach(fixText);
+      });
+    }
+    scan(document);
+    // posts added later by the "Show more" button
+    var more = document.getElementById('more-posts-list');
+    if (more && window.MutationObserver) {
+      new MutationObserver(function () { scan(more); }).observe(more, { childList: true });
+    }
+  })();
+  </script>
 </body>
 </html>
