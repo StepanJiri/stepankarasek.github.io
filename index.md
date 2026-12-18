@@ -74,7 +74,7 @@ title: Blog
 {% endif %}
 
 <div class="blog-archive-link">
-  <a href="{{ '/blog/' | relative_url }}{% if site.posts.size > 10 %}#more-posts{% endif %}">View all posts in Blog Archive</a>
+  <a href="{{ '/blog/' | relative_url }}">View all posts in Blog Archive</a>
 </div>
 
 <p class="rss-link"><a href="{{ '/feed.xml' | relative_url }}">RSS</a></p>
