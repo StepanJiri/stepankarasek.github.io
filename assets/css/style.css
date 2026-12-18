@@ -208,13 +208,16 @@ border-top: 1px solid var(--border);
 margin: 1.75rem 0;
 }
 
-/* divider between posts on the home page: one bolder line */
+/* divider between posts on the home page: the hand-drawn orange line */
 main hr.post-divider {
-height: 3px;
+display: block;
+width: 100%;
+height: auto;
+aspect-ratio: 1600 / 96;
 border: none;
-border-radius: 999px;
-background: var(--muted);
-margin: 2.25rem 0;
+border-radius: 0;
+background: url("../images/divider.svg") center / 100% 100% no-repeat;
+margin: 1.75rem 0;
 }
 
 /* the Blog Archive opens here when you come from the bottom of the home page */
