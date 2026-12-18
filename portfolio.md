@@ -19,14 +19,14 @@ My logo consists of yellow and white stripes stacked on top of each other. It st
 The reason why I decided to make that my logo was that I needed to make a recognisable symbol. There are so many logos that depend on their shape to be recognisable. I did not want to do that. I think that the orange stands out on its own, especially with the white stripes. It looks bold. I am well aware of the limitations of this logo, like not looking very good in a circle or being unusable in black and white mode.   
   
 ## Games  
-You can see and play all of my video games on ++[itch.io](https://jirka-karasek.itch.io/)++. When it comes to game design, I love to think similarly to one very specific video game ++[company](https://www.nintendo.com/jp/index.html)++ from Japan. I very strongly believe that story and visuals are not as important as game mechanics. Video games are not paintings, movies or books. They are an interactive medium, and I want to take as much advantage of that as possible.  
+You can see and play all of my video games on [itch.io](https://jirka-karasek.itch.io/). When it comes to game design, I love to think similarly to one very specific video game [company](https://www.nintendo.com/jp/index.html) from Japan. I very strongly believe that story and visuals are not as important as game mechanics. Video games are not paintings, movies or books. They are an interactive medium, and I want to take as much advantage of that as possible.  
   
-My first experience with something resembling a GUI game engine was the Warcraft 3 map editor. Later came Minecraft with command blocks, then Fortnite Creative, and from there I moved on to ++[Blender](https://www.blender.org/)++ and ++[Unreal Engine](https://www.unrealengine.com/unreal-engine-5)++. In Unreal Engine, I code with Blueprints, use Niagara effects and much more. In Blender, I create and texture models. I've used Godot very lightly.  
+My first experience with something resembling a GUI game engine was the Warcraft 3 map editor. Later came Minecraft with command blocks, then Fortnite Creative, and from there I moved on to [Blender](https://www.blender.org/) and [Unreal Engine](https://www.unrealengine.com/unreal-engine-5). In Unreal Engine, I code with Blueprints, use Niagara effects and much more. In Blender, I create and texture models. I've used Godot very lightly.  
   
 **Big Games**  
 My two big projects, Rubicon and Shift, are made with a lot of care for game design.  
   
-[Shift](https://jirka-karasek.itch.io/shift) is my first finished solo video game. It is a 2D platformer where the player can teleport to an orb. But the orbs come in different styles. One stays in one place, one switches places instantly, one constantly moves, and the last one is controlled by the player, who can move it around. Here is the ++[gameplay](https://youtu.be/vPJqZz_C4yU)++.  
+[Shift](https://jirka-karasek.itch.io/shift) is my first finished solo video game. It is a 2D platformer where the player can teleport to an orb. But the orbs come in different styles. One stays in one place, one switches places instantly, one constantly moves, and the last one is controlled by the player, who can move it around. Here is the [gameplay](https://youtu.be/vPJqZz_C4yU).
   
 [Rubicon](https://jirka-karasek.itch.io/rubicon) is my biggest game to date. It is a first-person shooter metroidvania. Every single upgrade changes and influences the others. With Rubicon, I won first place at CTRL+GAME Ostrava 2025.  
   
