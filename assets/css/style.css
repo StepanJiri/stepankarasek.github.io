@@ -211,13 +211,14 @@ margin: 1.75rem 0;
 /* divider between posts on the home page: the hand-drawn orange line */
 main hr.post-divider {
 display: block;
-width: 100%;
+width: 50%;
+max-width: 240px;
 height: auto;
 aspect-ratio: 1600 / 96;
 border: none;
 border-radius: 0;
 background: url("../images/divider.svg") center / 100% 100% no-repeat;
-margin: 1.75rem 0;
+margin: 1.5rem auto;
 }
 
 /* the Blog Archive opens here when you come from the bottom of the home page */
