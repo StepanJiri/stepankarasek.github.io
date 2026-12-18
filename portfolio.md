@@ -26,19 +26,19 @@ My first experience with something resembling a GUI game engine was the Warcraft
 **Big Games**  
 My two big projects, Rubicon and Shift, are made with a lot of care for game design.  
   
-++[Shift](https://jirka-karasek.itch.io/shift)++ is my first finished solo video game. It is a 2D platformer where the player can teleport to an orb. But the orbs come in different styles. One stays in one place, one switches places instantly, one constantly moves, and the last one is controlled by the player, who can move it around. Here is the ++[gameplay](https://youtu.be/vPJqZz_C4yU)++.  
+[Shift](https://jirka-karasek.itch.io/shift) is my first finished solo video game. It is a 2D platformer where the player can teleport to an orb. But the orbs come in different styles. One stays in one place, one switches places instantly, one constantly moves, and the last one is controlled by the player, who can move it around. Here is the ++[gameplay](https://youtu.be/vPJqZz_C4yU)++.  
   
-++[Rubicon](https://jirka-karasek.itch.io/rubicon)++ is my biggest game to date. It is a first-person shooter metroidvania. Every single upgrade changes and influences the others. With Rubicon, I won first place at CTRL+GAME Ostrava 2025.  
+[Rubicon](https://jirka-karasek.itch.io/rubicon) is my biggest game to date. It is a first-person shooter metroidvania. Every single upgrade changes and influences the others. With Rubicon, I won first place at CTRL+GAME Ostrava 2025.  
   
 **Game Jams**   
-I attended game jams from ++[Game Devs Ostrava](https://gameova.cz/)++ in early and late 2025 and early and late 2026. Each game jam lasted a weekend and most of the time I was the programmer. We worked in teams of four and came up with the game idea together.  
+I attended game jams from [Game Devs Ostrava](https://gameova.cz/) in early and late 2025 and early and late 2026. Each game jam lasted a weekend and most of the time I was the programmer. We worked in teams of four and came up with the game idea together.  
   
 My favourite project from a game jam is [free  mind](https://jirka-karasek.itch.io/free-mind) (small f and two spaces between words is not a typo) It is a platformer with a focus on escape. From the early 2026 game jam.  
   
-One time I attended ++[GMTK Game Jam 2025](https://itch.io/jam/gmtk-2025)++. I was alone and made two games. It was very stressful.   
+One time I attended [GMTK Game Jam 2025](https://itch.io/jam/gmtk-2025). I was alone and made two games. It was very stressful.   
   
   
 ## Photos  
-This section is short. I took photos for *KoprCup* several times. Here are some of the photos: ++[1](https://www.instagram.com/p/DKKWtChMmYL/?img_index=1)++, ++[2](https://www.instagram.com/p/DIbgQqziCew/)++, ++[3](https://www.instagram.com/p/DIs5AijMGUr/?img_index=1)++.  
+This section is short. I took photos for *KoprCup* several times. Here are some of the photos: [1](https://www.instagram.com/p/DKKWtChMmYL/?img_index=1), [2](https://www.instagram.com/p/DIbgQqziCew/), [3](https://www.instagram.com/p/DIs5AijMGUr/?img_index=1).  
   
    
