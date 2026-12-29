@@ -18,7 +18,7 @@ My logo consists of yellow and white stripes stacked on top of each other. It st
   
 The reason why I decided to make that my logo was that I needed to make a recognisable symbol. There are so many logos that depend on their shape to be recognisable. I did not want to do that. I think that the orange stands out on its own, especially with the white stripes. It looks bold. I am well aware of the limitations of this logo, like not looking very good in a circle or being unusable in black and white mode.  
   
-You can see the [specific colours here](/logo-colors/).  
+You can see the [specific colours here](/logo/).  
   
 ## Games  
 You can see and play all of my video games on [itch.io](https://jirka-karasek.itch.io/). When it comes to game design, I love to think similarly to one very specific video game [company](https://www.nintendo.com/jp/index.html) from Japan. I very strongly believe that story and visuals are not as important as game mechanics. Video games are not paintings, movies or books. They are an interactive medium, and I want to take as much advantage of that as possible.  
