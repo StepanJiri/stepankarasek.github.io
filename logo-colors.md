@@ -7,24 +7,24 @@ permalink: /logo/
 
 <style>
 main{width:100%}
-.color-row{display:flex;align-items:center;gap:1rem;margin:0 0 .75rem}
-.color-box{flex:1;height:4rem;padding:0;border:1px solid var(--muted);border-radius:8px;cursor:pointer;-webkit-appearance:none;appearance:none;-webkit-tap-highlight-color:transparent;-webkit-touch-callout:none;-webkit-user-select:none;user-select:none;transform:translateZ(0)}
-.color-box:focus{outline:none}
-.color-box:focus-visible{outline:2px solid var(--fg);outline-offset:3px}
+.color-row{display:flex;align-items:center;gap:1rem;width:100%;margin:0 0 .75rem;padding:0;font:inherit;text-align:left;color:var(--fg);background:none;border:0;cursor:pointer;-webkit-appearance:none;appearance:none;-webkit-tap-highlight-color:transparent;-webkit-touch-callout:none;-webkit-user-select:none;user-select:none}
+.color-row:focus{outline:none}
+.color-row:focus-visible code{outline:2px solid var(--fg);outline-offset:4px}
+.color-box{flex:1;height:4rem;border:1px solid var(--muted);border-radius:8px}
 .color-row code{flex:0 0 5.5rem;font-size:1rem}
 .logo-box{overflow:hidden;border:1px solid var(--muted);border-radius:8px;margin:0 0 1rem}
 .logo-mark{display:block;width:100%;height:auto}
 .sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
 </style>
 
-<div class="color-row">
-<button type="button" class="color-box" style="background:#ff9640" data-copy="#FF9640" aria-label="Copy orange, #FF9640"></button>
+<button type="button" class="color-row" data-copy="#FF9640" aria-label="Copy orange, #FF9640">
+<span class="color-box" style="background:#ff9640"></span>
 <code>#FF9640</code>
-</div>
-<div class="color-row">
-<button type="button" class="color-box" style="background:#fff" data-copy="#FFFFFF" aria-label="Copy white, #FFFFFF"></button>
+</button>
+<button type="button" class="color-row" data-copy="#FFFFFF" aria-label="Copy white, #FFFFFF">
+<span class="color-box" style="background:#fff"></span>
 <code>#FFFFFF</code>
-</div>
+</button>
 <span id="copy-status" class="sr-only" role="status"></span>
 
 ## Logo
@@ -39,10 +39,10 @@ main{width:100%}
 <p><a href="/portfolio/">Back to Portfolio</a></p>
 
 <script>
-document.querySelectorAll('.color-box').forEach(function (box) {
-  var text = box.nextElementSibling, timer;
-  box.addEventListener('click', function () {
-    var code = box.dataset.copy, status = document.getElementById('copy-status');
+document.querySelectorAll('.color-row').forEach(function (row) {
+  var text = row.querySelector('code'), timer;
+  row.addEventListener('click', function () {
+    var code = row.dataset.copy, status = document.getElementById('copy-status');
     function done(ok) {
       text.textContent = ok ? 'Copied' : 'Error';
       status.textContent = ok ? code + ' copied' : 'Could not copy ' + code;
