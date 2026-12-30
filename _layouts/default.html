@@ -188,7 +188,10 @@
   })();
   </script>
   <style>
-    .post-date { font: inherit; color: inherit; background: none; border: 0; padding: 0.6rem 0; margin: -0.6rem 0; text-align: left; cursor: pointer; -webkit-tap-highlight-color: transparent; }
+    /* big tap area for post titles on the home page */
+    .full-post .article-title { margin-bottom: 0; }
+    .full-post .article-title a { display: inline-block; min-width: calc(100% - 1.5rem); padding: 0.6rem 0; }
+    .post-date { font: inherit; color: inherit; background: none; border: 0; padding: 0.25rem 0; margin: 0; text-align: left; cursor: pointer; -webkit-tap-highlight-color: transparent; }
   </style>
   <script>
   // Dates: tap one to show more on all of them. The choice is remembered.
