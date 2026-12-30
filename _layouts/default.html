@@ -187,5 +187,53 @@
     }
   })();
   </script>
+  <style>
+    .post-date { font: inherit; color: inherit; background: none; border: 0; padding: 0.6rem 0; margin: -0.6rem 0; text-align: left; cursor: pointer; -webkit-tap-highlight-color: transparent; }
+  </style>
+  <script>
+  // Dates: tap one to show more on all of them. The choice is remembered.
+  (function () {
+    var KEY = 'datesOpen';
+    var open = false;
+    function load() { try { open = localStorage.getItem(KEY) === '1'; } catch (e) {} }
+    function format(date, options, locale) {
+      options.timeZone = 'Europe/Prague';
+      return new Intl.DateTimeFormat(locale, options).format(date);
+    }
+    function ago(date) {
+      var now = new Date();
+      var days = Math.round((new Date(now.getFullYear(), now.getMonth(), now.getDate()) - new Date(date.getFullYear(), date.getMonth(), date.getDate())) / 86400000);
+      return days <= 0 ? 'today' : days === 1 ? 'yesterday' : days + ' days ago';
+    }
+    function render() {
+      Array.prototype.forEach.call(document.querySelectorAll('.post-date'), function (btn) {
+        if (!btn.hasAttribute('data-short')) btn.setAttribute('data-short', btn.textContent);
+        var date = new Date(btn.getAttribute('data-date'));
+        var text = btn.getAttribute('data-short');
+        if (open && !isNaN(date)) {
+          text += ', ' + format(date, { weekday: 'long' }, 'en-US') +
+            ', ' + format(date, { hour: 'numeric', minute: '2-digit' }) +
+            ', ' + ago(date);
+        }
+        btn.textContent = text;
+        btn.setAttribute('aria-expanded', String(open));
+      });
+    }
+    document.addEventListener('click', function (e) {
+      if (!e.target.closest('.post-date')) return;
+      open = !open;
+      try { localStorage.setItem(KEY, open ? '1' : '0'); } catch (err) {}
+      render();
+    });
+    // also when coming back with the Back button
+    window.addEventListener('pageshow', function () { load(); render(); });
+    load();
+    render();
+    var more = document.getElementById('more-posts-list');
+    if (more && window.MutationObserver) {
+      new MutationObserver(render).observe(more, { childList: true });
+    }
+  })();
+  </script>
 </body>
 </html>
