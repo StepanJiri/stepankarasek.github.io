@@ -5,7 +5,38 @@ layout: default
 
   <header class="post-header">
     <h1>{{ page.title }}{% if page.favorite %} <span class="fav-star" title="Favorite">&#9733;</span>{% endif %}</h1>
-    <p class="post-meta">{{ page.date | date: '%B %-d, %Y' }} &middot; {{ page.date | date: '%A' }} &middot; {{ page.date | date: '%H:%M' }}</p>
+    <div class="post-meta">
+      <button type="button" class="date-toggle" id="date-toggle" aria-expanded="true" aria-controls="date-full">{{ page.date | date: '%B %-d' }}</button>
+      <p id="date-full" data-date="{{ page.date | date_to_xmlschema }}">{{ page.date | date: '%A, %B %-d, %Y' }} at {{ page.date | date: '%H:%M' }}<span id="date-ago"></span></p>
+    </div>
+    <style>
+      .date-toggle { font: inherit; color: inherit; background: none; border: 0; padding: 0; min-height: 44px; min-width: 44px; text-align: left; text-decoration: underline dotted; text-underline-offset: 4px; cursor: pointer; }
+      #date-full { margin: 0; }
+    </style>
+    <script>
+    (function () {
+      var btn = document.getElementById('date-toggle');
+      var full = document.getElementById('date-full');
+      var ago = document.getElementById('date-ago');
+      function plural(n, word) { return n + ' ' + word + (n === 1 ? '' : 's') + ' ago'; }
+      function howLong(then) {
+        var now = new Date();
+        var days = Math.round((new Date(now.getFullYear(), now.getMonth(), now.getDate()) - new Date(then.getFullYear(), then.getMonth(), then.getDate())) / 86400000);
+        if (days > 0) return plural(days, 'day');
+        var mins = Math.max(0, Math.floor((now - then) / 60000));
+        if (mins < 1) return 'just now';
+        return mins < 60 ? plural(mins, 'minute') : plural(Math.floor(mins / 60), 'hour');
+      }
+      full.hidden = true;
+      btn.setAttribute('aria-expanded', 'false');
+      btn.addEventListener('click', function () {
+        var open = full.hidden;
+        if (open) ago.textContent = ' \u00b7 ' + howLong(new Date(full.getAttribute('data-date')));
+        full.hidden = !open;
+        btn.setAttribute('aria-expanded', String(open));
+      });
+    })();
+    </script>
   </header>
 
   <!-- Article structured data -->
