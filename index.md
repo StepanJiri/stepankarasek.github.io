@@ -4,6 +4,18 @@ title: Blog
 ---
 
 <section class="featured-posts">
+  <p class="last-post" id="last-post" data-date="{{ site.posts.first.date | date_to_xmlschema }}">Your browser or its settings can't show the time since the last post.</p>
+  <style>.last-post { margin: 0 0 1rem; font-size: 0.85rem; color: var(--muted); }</style>
+  <script>
+  (function () {
+    var el = document.getElementById('last-post');
+    var then = new Date(el.getAttribute('data-date'));
+    if (isNaN(then)) return;
+    var now = new Date();
+    var days = Math.max(0, Math.round((new Date(now.getFullYear(), now.getMonth(), now.getDate()) - new Date(then.getFullYear(), then.getMonth(), then.getDate())) / 86400000));
+    el.textContent = 'Last post ' + (days === 0 ? 'today' : days === 1 ? 'yesterday' : days + ' days ago');
+  })();
+  </script>
   {% for post in site.posts limit:5 %}
     <article class="full-post">
       <div class="post-content">
