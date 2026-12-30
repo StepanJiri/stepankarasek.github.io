@@ -5,7 +5,7 @@ title: Blog
 
 <section class="featured-posts">
   <p class="last-post" id="last-post" data-date="{{ site.posts.first.date | date_to_xmlschema }}">Your browser or its settings can't show the time since the last post.</p>
-  <style>.last-post { margin: 0 0 1rem; font-size: 0.85rem; color: var(--muted); }</style>
+  <style>.last-post { margin: 0 0 1rem; font-size: 0.85rem; color: var(--muted); text-align: right; }</style>
   <script>
   (function () {
     var el = document.getElementById('last-post');
@@ -24,7 +24,7 @@ title: Blog
         </h2>
         
         <p class="post-meta">
-          <a href="{{ post.url | relative_url }}"><time datetime="{{ post.date | date_to_xmlschema }}">{{ post.date | date: "%B %-d, %Y" }}</time></a>
+          <button type="button" class="post-date" aria-expanded="false" data-date="{{ post.date | date_to_xmlschema }}">{{ post.date | date: "%B %-d, %Y" }}</button>
         </p>
 
         {{ post.content }}
@@ -47,7 +47,7 @@ title: Blog
       </h2>
 
       <p class="post-meta">
-        <a href="{{ post.url | relative_url }}"><time datetime="{{ post.date | date_to_xmlschema }}">{{ post.date | date: "%B %-d, %Y" }}</time></a>
+        <button type="button" class="post-date" aria-expanded="false" data-date="{{ post.date | date_to_xmlschema }}">{{ post.date | date: "%B %-d, %Y" }}</button>
       </p>
 
       {{ post.content }}
