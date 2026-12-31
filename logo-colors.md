@@ -16,8 +16,7 @@ main{width:100%}
 .logo-box{overflow:hidden;border:1px solid var(--muted);border-radius:8px;margin:0 0 1rem}
 .logo-mark{display:block;width:100%;height:auto}
 .sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
-.downloads{display:flex;flex-wrap:wrap;gap:.75rem;margin:0 0 1.5rem}
-.downloads a{flex:1 1 10rem;padding:.75rem 1rem;text-align:center;font-weight:700;color:var(--fg);background:var(--card-bg);border:1px solid var(--muted);border-radius:8px}
+.downloads a{text-decoration:underline}
 </style>
 
 ## Logo Colors
@@ -41,10 +40,7 @@ main{width:100%}
 </svg>
 </div>
 
-<div class="downloads">
-<a href="/assets/Favicon/rubicon-logo.png" download="rubicon-revisited-logo.png">Download PNG</a>
-<a href="/assets/Favicon/rubicon-logo.svg" download="rubicon-revisited-logo.svg">Download SVG</a>
-</div>
+<p class="downloads">You can download the logo as <a href="/assets/Favicon/rubicon-logo.png" download="rubicon-revisited-logo.png">PNG</a> or as <a href="/assets/Favicon/rubicon-logo.svg" download="rubicon-revisited-logo.svg">SVG</a>.</p>
 
 <script>
 document.querySelectorAll('.color-code').forEach(function (btn) {
