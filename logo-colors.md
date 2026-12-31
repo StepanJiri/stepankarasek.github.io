@@ -39,11 +39,9 @@ main{width:100%}
 </div>
 
 <div class="downloads">
-<a href="/assets/Favicon/rubicon-logo.png" download="rubicon-logo.png">Download PNG</a>
-<a href="/assets/Favicon/rubicon-logo.svg" download="rubicon-logo.svg">Download SVG</a>
+<a href="/assets/Favicon/rubicon-logo.png" download="rubicon-revisited-logo.png">Download PNG</a>
+<a href="/assets/Favicon/rubicon-logo.svg" download="rubicon-revisited-logo.svg">Download SVG</a>
 </div>
-
-<p><a href="/portfolio/">Back to Portfolio</a></p>
 
 <script>
 document.querySelectorAll('.color-box').forEach(function (box) {
