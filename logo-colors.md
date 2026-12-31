@@ -1,9 +1,9 @@
 ---
 layout: default
-title: Logo Colors
+title: Logo
 permalink: /logo/
 ---
-# Logo Colors
+# Logo
 
 <style>
 main{width:100%}
@@ -15,7 +15,11 @@ main{width:100%}
 .logo-box{overflow:hidden;border:1px solid var(--muted);border-radius:8px;margin:0 0 1rem}
 .logo-mark{display:block;width:100%;height:auto}
 .sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+.downloads{display:flex;flex-wrap:wrap;gap:.75rem;margin:0 0 1.5rem}
+.downloads a{flex:1 1 10rem;padding:.75rem 1rem;text-align:center;font-weight:700;color:var(--fg);background:var(--card-bg);border:1px solid var(--muted);border-radius:8px}
 </style>
+
+## Logo Colors
 
 <div class="color-row">
 <button type="button" class="color-box" style="background:#ff9640" data-copy="#FF9640" aria-label="Copy orange, #FF9640"></button>
@@ -27,13 +31,16 @@ main{width:100%}
 </div>
 <span id="copy-status" class="sr-only" role="status"></span>
 
-## Logo
-
 <div class="logo-box">
 <svg class="logo-mark" viewBox="0 0 8 8" shape-rendering="crispEdges" role="img" aria-label="Rubicon Revisited logo: four orange and four white stripes, starting with orange">
 <rect width="8" height="8" fill="#fff"/>
 <path fill="#ff9640" d="M0 0h8v1H0zM0 2h8v1H0zM0 4h8v1H0zM0 6h8v1H0z"/>
 </svg>
+</div>
+
+<div class="downloads">
+<a href="/assets/images/rubicon-logo.png" download="rubicon-logo.png">Download PNG</a>
+<a href="/assets/images/rubicon-logo.svg" download="rubicon-logo.svg">Download SVG</a>
 </div>
 
 <p><a href="/portfolio/">Back to Portfolio</a></p>
