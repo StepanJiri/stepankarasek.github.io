@@ -16,7 +16,6 @@ main{width:100%}
 .logo-box{overflow:hidden;border:1px solid var(--muted);border-radius:8px;margin:0 0 1rem}
 .logo-mark{display:block;width:100%;height:auto}
 .sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
-.downloads a{text-decoration:underline}
 </style>
 
 ## Logo Colors
