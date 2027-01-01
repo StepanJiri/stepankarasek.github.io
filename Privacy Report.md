@@ -8,17 +8,7 @@ permalink: /privacy-report/
 ## Third-party analytics
 On this website I use [Goatcounter](https://www.goatcounter.com). It is open source, simple, privacy-first analytics. It shows me how many people visited this website and from what country and what browser and more things like this. __There is no tracking across websites at all.__ I don't sell it to anyone.
 
-GoatCounter records:
-
-- the page you visited
-- the website you came from
-- your browser and its version
-- your operating system and its version
-- your country
-- your language
-- your screen width
-
-It uses your IP address to find your country, but does not store it. To recognize repeat visits, it combines your IP address and browser details into a temporary random ID, kept in memory for up to 8 hours. It does not set cookies or save anything in your browser. More in [GoatCounter's privacy policy](https://www.goatcounter.com/help/privacy).
+GoatCounter records the page you visit, where you came from, your browser, system, country, language and screen width. It does not store your IP address or set cookies. It uses your IP address and browser details to find your country and to recognize repeat visits for up to 8 hours. [More details](https://www.goatcounter.com/help/privacy).
 
 ## Saved in your browser
 When you tap a date, this website saves your choice in your browser so the dates stay open or closed. It stays on your device and is not sent to me.
