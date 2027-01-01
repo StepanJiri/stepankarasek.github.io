@@ -65,21 +65,6 @@
   {% feed_meta %}
 
   <link rel="stylesheet" href="{{ '/assets/css/style.css' | relative_url }}">
-  <script>
-  // show the blurred copy until the whole image has arrived, then the real one
-  (function () {
-    document.documentElement.classList.add('js');
-    function done(e) {
-      var img = e.target;
-      if (img.tagName !== 'IMG' || !img.hasAttribute('data-box')) return;
-      img.removeAttribute('data-box');
-      // no animation for images the browser already had
-      if (e.type === 'load' && performance.now() > 300) img.classList.add('sharpen');
-    }
-    document.addEventListener('load', done, true);
-    document.addEventListener('error', done, true);
-  })();
-  </script>
 </head>
 
 <body>
@@ -146,7 +131,7 @@
         {%- if body contains src -%}
           {%- capture sized -%}{{ src }} data-box="{{ forloop.index }}" width="{{ image[1][0] }}" height="{{ image[1][1] }}"{%- endcapture -%}
           {%- assign body = body | replace: src, sized -%}
-          {%- capture previews -%}{{ previews }}.js img[data-box="{{ forloop.index }}"]{background-image:url("{{ image[1][2] }}")}{%- endcapture -%}
+          {%- capture previews -%}{{ previews }}img[data-box="{{ forloop.index }}"]{background-image:url("{{ image[1][2] }}")}{%- endcapture -%}
         {%- endif -%}
       {%- endfor %}
       <style>{{ previews }}</style>
