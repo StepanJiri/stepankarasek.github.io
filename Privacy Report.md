@@ -14,7 +14,7 @@ When you tap a date, this website saves your choice in your browser so the dates
 ## Read from your device
 To show how long ago something was posted, this website reads the current date and time from your device. It also uses your language and region settings to show the time the way you are used to. This happens on your device, and this feature sends nothing to me.
 
-The website also checks your screen width to fit the page to a phone or a bigger screen, whether you use light or dark mode, and whether you have reduced motion turned on. These checks happen on your device. Separately, GoatCounter records your screen size.
+The website also checks your screen width to fit the page to a phone or a bigger screen, whether you use light or dark mode, and whether you have reduced motion turned on. These checks happen on your device.
 
 ## Search and copying
 Searching the Blog Archive happens on your device, and your search words are not sent to me. When you tap a logo color, the website puts its code on your clipboard. It never reads what is on your clipboard.
