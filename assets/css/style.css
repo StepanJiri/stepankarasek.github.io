@@ -894,5 +894,10 @@ h1,
 .full-post h2.article-title {
 font-family: -apple-system, system-ui, sans-serif;
 font-weight: 700;
+}
+
+/* only blog post titles are uppercase */
+.post-header h1,
+.full-post h2.article-title {
 text-transform: uppercase;
 }
