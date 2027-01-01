@@ -65,6 +65,12 @@
   {% feed_meta %}
 
   <link rel="stylesheet" href="{{ '/assets/css/style.css' | relative_url }}">
+  <script>
+  // take the grey box away once an image has arrived
+  document.addEventListener('load', function (e) {
+    if (e.target.tagName === 'IMG') e.target.removeAttribute('data-box');
+  }, true);
+  </script>
 </head>
 
 <body>
@@ -123,7 +129,14 @@
     </aside>
 
     <main>
-      {{ content }}
+      {%- comment -%} give each image its size, so its space is held while it loads {%- endcomment -%}
+      {%- assign body = content -%}
+      {%- for image in site.data.image_sizes -%}
+        {%- capture src -%}src="{{ image[0] | relative_url }}"{%- endcapture -%}
+        {%- capture sized -%}{{ src }} data-box width="{{ image[1][0] }}" height="{{ image[1][1] }}"{%- endcapture -%}
+        {%- assign body = body | replace: src, sized -%}
+      {%- endfor %}
+      {{ body }}
     </main>
   </div>
 

@@ -232,7 +232,6 @@ main img,
 .full-post img,
 article img {
 max-width: 100%;
-width: auto;
 height: auto;
 display: block;
 margin: 1rem auto;
@@ -894,4 +893,9 @@ h1,
 .full-post h2.article-title {
 font-family: -apple-system, system-ui, sans-serif;
 font-weight: 700;
+}
+
+/* grey box while an image loads */
+img[data-box] {
+background: var(--border);
 }

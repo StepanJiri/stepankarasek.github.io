@@ -1,0 +1,42 @@
+name: Image sizes
+
+# Measures images so pages can hold their space while they load.
+# Runs when an image is added or changed, and by hand from the Actions tab.
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'assets/images/**'
+      - 'scripts/image_sizes.py'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  pages: write
+
+concurrency:
+  group: image-sizes
+
+jobs:
+  measure:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - run: pip install pillow
+      - run: python3 scripts/image_sizes.py
+      - name: Commit and rebuild the site if changed
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          if [ -n "$(git status --porcelain)" ]; then
+            git config user.name "github-actions[bot]"
+            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            git add _data/image_sizes.json
+            git commit -m "Update image sizes"
+            git pull --rebase origin main
+            git push
+            # a push made by an Action does not rebuild GitHub Pages by itself
+            gh api -X POST "repos/${{ github.repository }}/pages/builds"
+          fi
