@@ -910,7 +910,24 @@ border-radius: 8px;
 overflow: hidden;
 }
 
+/* a real blur over the tiny picture, so no pixel grid shows */
+.blur-frame {
+position: relative;
+isolation: isolate;
+transform: translateZ(0);
+}
+
+.blur-frame::before {
+content: "";
+position: absolute;
+inset: -40px;
+background: inherit;
+filter: blur(24px);
+}
+
 main .blur-frame > img {
+position: relative;
+z-index: 1;
 width: 100%;
 height: 100%;
 margin: 0 !important;
