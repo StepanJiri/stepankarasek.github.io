@@ -895,7 +895,21 @@ font-family: -apple-system, system-ui, sans-serif;
 font-weight: 700;
 }
 
-/* grey box while an image loads */
-img[data-box] {
-background: var(--border);
+/* blurred copy while an image loads; the half-loaded image itself is kept out of view */
+.js img[data-box] {
+background-color: var(--border);
+background-size: 100% 100%;
+object-position: -99999px 0;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+img.sharpen {
+animation: sharpen 0.35s ease-out;
+clip-path: inset(0 round 8px);
+}
+}
+
+@keyframes sharpen {
+from { filter: blur(12px); }
+to { filter: blur(0); }
 }
