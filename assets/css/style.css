@@ -888,3 +888,10 @@ gap: 1rem;
 flex-basis: 50%;
 }
 }
+
+/* ---------- Serif titles ---------- */
+h1,
+.full-post h2.article-title {
+font-family: Georgia, "Times New Roman", serif;
+font-weight: 700;
+}
