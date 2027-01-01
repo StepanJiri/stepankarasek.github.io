@@ -131,7 +131,7 @@
         {%- if body contains src -%}
           {%- capture sized -%}{{ src }} data-box="{{ forloop.index }}" width="{{ image[1][0] }}" height="{{ image[1][1] }}"{%- endcapture -%}
           {%- assign body = body | replace: src, sized -%}
-          {%- capture previews -%}{{ previews }}img[data-box="{{ forloop.index }}"]{background-image:url("{{ image[1][2] }}")}{%- endcapture -%}
+          {%- capture previews -%}{{ previews }}[data-box="{{ forloop.index }}"]{background-image:url("{{ image[1][2] }}")}{%- endcapture -%}
         {%- endif -%}
       {%- endfor %}
       <style>{{ previews }}</style>
@@ -247,6 +247,38 @@
     var more = document.getElementById('more-posts-list');
     if (more && window.MutationObserver) {
       new MutationObserver(render).observe(more, { childList: true });
+    }
+  })();
+  </script>
+  <script>
+  // Fade each photo in over its blurred copy. The blur stays underneath.
+  (function () {
+    function frame(img) {
+      // already here (cached) or already framed: leave it alone
+      if (img.complete || img.parentNode.className === 'blur-frame') return;
+      var box = document.createElement('span');
+      box.className = 'blur-frame';
+      box.setAttribute('data-box', img.getAttribute('data-box'));
+      box.style.width = img.getAttribute('width') + 'px';
+      box.style.aspectRatio = img.getAttribute('width') + ' / ' + img.getAttribute('height');
+      if (img.style.marginBottom) box.style.marginBottom = img.style.marginBottom;
+      function show() { box.classList.add('ready'); }
+      img.addEventListener('load', function () {
+        // wait until the photo can really be drawn
+        if (img.decode) img.decode().then(show, show); else show();
+      });
+      img.addEventListener('error', show);
+      img.parentNode.insertBefore(box, img);
+      box.appendChild(img);
+    }
+    function frameAll(root) {
+      Array.prototype.forEach.call(root.querySelectorAll('img[data-box]'), frame);
+    }
+    frameAll(document);
+    // posts added later by the "Show more" button
+    var more = document.getElementById('more-posts-list');
+    if (more && window.MutationObserver) {
+      new MutationObserver(function () { frameAll(more); }).observe(more, { childList: true });
     }
   })();
   </script>
