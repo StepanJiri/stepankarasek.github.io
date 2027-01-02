@@ -581,6 +581,14 @@ color: var(--accent);
 font-weight: 700;
 }
 
+/* the searched text inside an opened post */
+.find-hit {
+background: rgba(255, 115, 0, 0.35);
+color: inherit;
+border-radius: 3px;
+outline: none;
+}
+
 .archive-title:hover {
 color: var(--accent);
 }

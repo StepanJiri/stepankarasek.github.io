@@ -176,8 +176,14 @@ permalink: /blog/
     });
   }
 
+  // tell the post what to highlight; the part after # is never sent to a server
+  function setLink(li, phrase) {
+    var a = li.querySelector('.archive-title');
+    a.setAttribute('href', li.getAttribute('data-url') + (phrase ? '#find=' + encodeURIComponent(phrase) : ''));
+  }
+
   function showAll() {
-    items.forEach(function (li) { li.style.display = ''; li.classList.remove('is-fading'); setSnippet(li, null); setTitle(li, null); });
+    items.forEach(function (li) { li.style.display = ''; li.classList.remove('is-fading'); setSnippet(li, null); setTitle(li, null); setLink(li, null); });
     count.hidden = true;
   }
 
@@ -202,6 +208,7 @@ permalink: /blog/
       li.style.display = ok ? '' : 'none';
       setSnippet(li, ok && post ? lines(post.content, words) : null);
       setTitle(li, ok ? words : null);
+      setLink(li, ok ? phrase : null);
       if (ok) {
         shown++;
         if (post) total += countIn(post.title, words) + countIn(post.content, words);

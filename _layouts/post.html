@@ -68,6 +68,77 @@ layout: default
 </article>
 
 <script>
+// Coming from the search: highlight the searched text and jump to the first one.
+(function () {
+  if (location.hash.indexOf('#find=') !== 0) return;
+  var phrase;
+  try { phrase = decodeURIComponent(location.hash.slice(6)); } catch (e) { return; }
+
+  // same rule as the search: ignore capitals, accents and extra spaces
+  function plain(s) {
+    return s.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
+  }
+
+  function highlight(root) {
+    var walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT, {
+      acceptNode: function (n) {
+        return n.parentNode.closest('script, style') ? NodeFilter.FILTER_REJECT : NodeFilter.FILTER_ACCEPT;
+      }
+    });
+    // the whole text as one string, remembering where each letter came from
+    var flat = '', map = [], node;
+    while ((node = walker.nextNode())) {
+      var text = node.nodeValue;
+      for (var i = 0; i < text.length; i++) {
+        var c = /\s/.test(text[i]) ? ' ' : plain(text[i]);
+        if (c === ' ' && flat.slice(-1) === ' ') continue;
+        for (var j = 0; j < c.length; j++) {
+          flat += c[j];
+          map.push({ node: node, at: i });
+        }
+      }
+    }
+    var hits = [], from = flat.indexOf(phrase);
+    while (from !== -1) {
+      hits.push([from, from + phrase.length - 1]);
+      from = flat.indexOf(phrase, from + phrase.length);
+    }
+    // last match first, so the earlier positions stay correct
+    for (var h = hits.length - 1; h >= 0; h--) {
+      var first = map[hits[h][0]], last = map[hits[h][1]];
+      // one match can run over bold text or a link, so mark it piece by piece
+      var parts = [];
+      for (var k = hits[h][0]; k <= hits[h][1]; k++) {
+        var p = parts[parts.length - 1];
+        if (p && p.node === map[k].node) p.end = map[k].at + 1;
+        else parts.push({ node: map[k].node, start: map[k].at, end: map[k].at + 1 });
+      }
+      for (var q = parts.length - 1; q >= 0; q--) {
+        var range = document.createRange();
+        range.setStart(parts[q].node, parts[q].start);
+        range.setEnd(parts[q].node, parts[q].end);
+        var mark = document.createElement('mark');
+        mark.className = 'find-hit';
+        range.surroundContents(mark);
+      }
+    }
+  }
+
+  document.addEventListener('DOMContentLoaded', function () {
+    phrase = plain(phrase).replace(/\s+/g, ' ').trim();
+    if (!phrase) return;
+    highlight(document.querySelector('.post-header h1'));
+    highlight(document.getElementById('post-content'));
+    var target = document.querySelector('#post-content .find-hit') || document.querySelector('.find-hit');
+    if (!target) return;
+    target.setAttribute('tabindex', '-1');
+    target.focus({ preventScroll: true });
+    target.scrollIntoView({ block: 'center' });
+  });
+})();
+</script>
+
+<script>
 (function () {
   var content = document.getElementById('post-content');
   var container = document.getElementById('post-links');
