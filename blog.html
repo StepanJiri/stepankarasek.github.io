@@ -15,7 +15,14 @@ permalink: /blog/
     <button type="button" id="archive-fav" class="fav-toggle" aria-pressed="false">&#9733; Favorites first</button>
     {% endif %}
   </div>
-  <p id="archive-count" class="archive-count">Showing {{ site.posts.size }} {% if site.posts.size == 1 %}post{% else %}posts{% endif %}</p>
+  <div class="archive-status">
+    <select id="search-mode" class="search-mode" aria-label="How to search" hidden>
+      <option value="">All text</option>
+      <option value="title">Title only</option>
+      <option value="exact">Exact word</option>
+    </select>
+    <p id="archive-count" class="archive-count">Showing {{ site.posts.size }} {% if site.posts.size == 1 %}post{% else %}posts{% endif %}</p>
+  </div>
 </div>
 
 <ul class="archive-list">
@@ -36,6 +43,7 @@ permalink: /blog/
   var input = document.getElementById('archive-search-input');
   var count = document.getElementById('archive-count');
   var items = document.querySelectorAll('.archive-item');
+  var modeSelect = document.getElementById('search-mode');
   var index = null;
   var failed = false;
   var totalText = count.textContent; // "Showing N posts", shown when nothing is searched
@@ -48,15 +56,24 @@ permalink: /blog/
     return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
   }
 
+  // every place w appears in flat; with "Exact word", only where it is not part of a longer word
+  var LETTER = /[\p{L}\p{N}]/u;
+  function find(flat, w) {
+    var out = [];
+    var i = flat.indexOf(w);
+    while (i !== -1) {
+      var whole = !LETTER.test(flat.charAt(i - 1)) && !LETTER.test(flat.charAt(i + w.length));
+      if (modeSelect.value !== 'exact' || whole) out.push(i);
+      i = flat.indexOf(w, i + 1);
+    }
+    return out;
+  }
+
   function countIn(str, words) {
     var flat = plain(String(str).normalize('NFC'));
     var n = 0;
     words.forEach(function (w) {
-      var i = flat.indexOf(w);
-      while (i !== -1) {
-        n++;
-        i = flat.indexOf(w, i + w.length);
-      }
+      n += find(flat, w).length;
     });
     return n;
   }
@@ -68,11 +85,7 @@ permalink: /blog/
     var flat = plain(text);
     var hits = [];
     words.forEach(function (w) {
-      var i = flat.indexOf(w);
-      while (i !== -1) {
-        hits.push([i, i + w.length]);
-        i = flat.indexOf(w, i + w.length);
-      }
+      find(flat, w).forEach(function (i) { hits.push([i, i + w.length]); });
     });
     hits.sort(function (a, b) { return a[0] - b[0]; });
     var out = '';
@@ -95,11 +108,7 @@ permalink: /blog/
     var flat = plain(text);
     var hits = [];
     words.forEach(function (w) {
-      var i = flat.indexOf(w);
-      while (i !== -1) {
-        hits.push([i, i + w.length]);
-        i = flat.indexOf(w, i + w.length);
-      }
+      find(flat, w).forEach(function (i) { hits.push([i, i + w.length]); });
     });
     hits.sort(function (a, b) { return a[0] - b[0]; });
 
@@ -180,23 +189,27 @@ permalink: /blog/
   // tell the post what to highlight; the part after # is never sent to a server
   function setLink(li, phrase) {
     var a = li.querySelector('.archive-title');
-    a.setAttribute('href', li.getAttribute('data-url') + (phrase ? '#find=' + encodeURIComponent(phrase) : ''));
+    var extra = modeSelect.value === 'exact' ? '&exact' : '';
+    a.setAttribute('href', li.getAttribute('data-url') + (phrase ? '#find=' + encodeURIComponent(phrase) + extra : ''));
   }
 
   // keep the search in the address, so it can be copied (no reload, no extra Back step)
   function setAddress(query) {
-    history.replaceState(history.state, '', location.pathname + location.search + (query ? '#search=' + encodeURIComponent(query) : ''));
+    history.replaceState(history.state, '', location.pathname + location.search + (query ? '#search=' + encodeURIComponent(query) + (modeSelect.value ? '&mode=' + modeSelect.value : '') : ''));
   }
 
   // opened from such a link: put the words in the box and search
   function searchFromAddress() {
     if (location.hash.indexOf('#search=') !== 0) return;
-    try { input.value = decodeURIComponent(location.hash.slice(8)); } catch (e) { return; }
+    var parts = location.hash.slice(8).split('&mode=');
+    try { input.value = decodeURIComponent(parts[0]); } catch (e) { return; }
+    modeSelect.value = parts[1] === 'title' || parts[1] === 'exact' ? parts[1] : '';
     run();
   }
 
   function showAll() {
     setAddress('');
+    modeSelect.hidden = true;
     items.forEach(function (li) { li.style.display = ''; li.classList.remove('is-fading'); setSnippet(li, null); setTitle(li, null); setLink(li, null); });
     count.textContent = totalText;
   }
@@ -213,20 +226,23 @@ permalink: /blog/
     }
 
     setAddress(input.value.trim().replace(/\s+/g, ' '));
+    modeSelect.hidden = false;
+    var titleOnly = modeSelect.value === 'title';
 
     var shown = 0;
     var total = 0;
     items.forEach(function (li) {
       var post = index[li.getAttribute('data-url')];
-      var text = post ? plain(post.title + ' ' + post.content) : plain(li.textContent);
-      var ok = words.every(function (w) { return text.indexOf(w) !== -1; });
+      var content = post && !titleOnly ? post.content : '';
+      var text = post ? plain(post.title + ' ' + content) : plain(li.textContent);
+      var ok = words.every(function (w) { return find(text, w).length > 0; });
       li.style.display = ok ? '' : 'none';
-      setSnippet(li, ok && post ? lines(post.content, words) : null);
+      setSnippet(li, ok && content ? lines(content, words) : null);
       setTitle(li, ok ? words : null);
-      setLink(li, ok ? phrase : null);
+      setLink(li, ok && !titleOnly ? phrase : null);
       if (ok) {
         shown++;
-        if (post) total += countIn(post.title, words) + countIn(post.content, words);
+        if (post) total += countIn(post.title, words) + countIn(content, words);
       }
     });
     animateResults();
@@ -260,6 +276,8 @@ permalink: /blog/
       searchFromAddress();
     })
     .catch(function () { failed = true; searchFromAddress(); });
+
+  modeSelect.addEventListener('change', run);
 
   // a search link pasted while already on this page
   window.addEventListener('hashchange', searchFromAddress);

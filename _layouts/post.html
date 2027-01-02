@@ -72,7 +72,10 @@ layout: default
 (function () {
   if (location.hash.indexOf('#find=') !== 0) return;
   var phrase;
-  try { phrase = decodeURIComponent(location.hash.slice(6)); } catch (e) { return; }
+  var parts = location.hash.slice(6).split('&');
+  var exact = parts[1] === 'exact';
+  var LETTER = /[\p{L}\p{N}]/u;
+  try { phrase = decodeURIComponent(parts[0]); } catch (e) { return; }
 
   // same rule as the search: ignore capitals, accents and extra spaces
   function plain(s) {
@@ -100,8 +103,13 @@ layout: default
     }
     var hits = [], from = flat.indexOf(phrase);
     while (from !== -1) {
-      hits.push([from, from + phrase.length - 1]);
-      from = flat.indexOf(phrase, from + phrase.length);
+      var whole = !LETTER.test(flat.charAt(from - 1)) && !LETTER.test(flat.charAt(from + phrase.length));
+      if (!exact || whole) {
+        hits.push([from, from + phrase.length - 1]);
+        from = flat.indexOf(phrase, from + phrase.length);
+      } else {
+        from = flat.indexOf(phrase, from + 1);
+      }
     }
     // last match first, so the earlier positions stay correct
     for (var h = hits.length - 1; h >= 0; h--) {

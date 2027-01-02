@@ -507,7 +507,7 @@ text-decoration: none;
 .archive-list {
 list-style: none;
 padding: 0;
-margin-top: 1.5rem;
+margin-top: 0.25rem;
 }
 
 .archive-item {
@@ -534,10 +534,24 @@ font-weight: 400;
 font-size: 1.05rem;
 }
 
+/* the row under the search: search choice, then the count */
+.archive-status {
+flex-basis: 100%;
+display: flex;
+flex-wrap: wrap;
+align-items: center;
+justify-content: flex-end;
+gap: 0.25rem 0.75rem;
+min-height: 2rem;
+}
+
+/* the system's own menu; 16px stops iPhone from zooming in */
+.search-mode {
+font-size: 1rem;
+color-scheme: light dark;
+}
+
 .archive-count {
-position: absolute;
-right: 0;
-top: 100%;
 margin: 0;
 line-height: 1.3;
 text-align: right;
