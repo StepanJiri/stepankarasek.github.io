@@ -15,7 +15,7 @@ permalink: /blog/
     <button type="button" id="archive-fav" class="fav-toggle" aria-pressed="false">&#9733; Favorites first</button>
     {% endif %}
   </div>
-  <p id="archive-count" class="archive-count" hidden></p>
+  <p id="archive-count" class="archive-count">Showing {{ site.posts.size }} {% if site.posts.size == 1 %}post{% else %}posts{% endif %}</p>
 </div>
 
 <ul class="archive-list">
@@ -38,6 +38,7 @@ permalink: /blog/
   var items = document.querySelectorAll('.archive-item');
   var index = null;
   var failed = false;
+  var totalText = count.textContent; // "Showing N posts", shown when nothing is searched
 
   function plain(s) {
     return String(s).normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase();
@@ -184,7 +185,7 @@ permalink: /blog/
 
   function showAll() {
     items.forEach(function (li) { li.style.display = ''; li.classList.remove('is-fading'); setSnippet(li, null); setTitle(li, null); setLink(li, null); });
-    count.hidden = true;
+    count.textContent = totalText;
   }
 
   function run() {
@@ -195,7 +196,6 @@ permalink: /blog/
 
     if (!index) {
       count.textContent = failed ? 'Search could not load.' : 'Search is still loading, press Enter again.';
-      count.hidden = false;
       return;
     }
 
@@ -215,10 +215,9 @@ permalink: /blog/
       }
     });
     animateResults();
-    count.hidden = false;
     count.textContent = shown === 0
       ? 'Nothing found.'
-      : shown + (shown === 1 ? ' post' : ' posts') + ' \u00b7 ' + total + (total === 1 ? ' match' : ' matches');
+      : 'Showing ' + shown + (shown === 1 ? ' post' : ' posts') + ' \u00b7 ' + total + (total === 1 ? ' match' : ' matches');
   }
 
   // "Favorites first": starred posts move to the top, everything else keeps its date order
