@@ -183,7 +183,20 @@ permalink: /blog/
     a.setAttribute('href', li.getAttribute('data-url') + (phrase ? '#find=' + encodeURIComponent(phrase) : ''));
   }
 
+  // keep the search in the address, so it can be copied (no reload, no extra Back step)
+  function setAddress(query) {
+    history.replaceState(history.state, '', location.pathname + location.search + (query ? '#search=' + encodeURIComponent(query) : ''));
+  }
+
+  // opened from such a link: put the words in the box and search
+  function searchFromAddress() {
+    if (location.hash.indexOf('#search=') !== 0) return;
+    try { input.value = decodeURIComponent(location.hash.slice(8)); } catch (e) { return; }
+    run();
+  }
+
   function showAll() {
+    setAddress('');
     items.forEach(function (li) { li.style.display = ''; li.classList.remove('is-fading'); setSnippet(li, null); setTitle(li, null); setLink(li, null); });
     count.textContent = totalText;
   }
@@ -198,6 +211,8 @@ permalink: /blog/
       count.textContent = failed ? 'Search could not load.' : 'Search is still loading, press Enter again.';
       return;
     }
+
+    setAddress(input.value.trim().replace(/\s+/g, ' '));
 
     var shown = 0;
     var total = 0;
@@ -242,8 +257,12 @@ permalink: /blog/
     .then(function (data) {
       index = {};
       data.forEach(function (p) { index[p.url] = p; });
+      searchFromAddress();
     })
-    .catch(function () { failed = true; });
+    .catch(function () { failed = true; searchFromAddress(); });
+
+  // a search link pasted while already on this page
+  window.addEventListener('hashchange', searchFromAddress);
 
   form.addEventListener('submit', function (e) {
     e.preventDefault();
