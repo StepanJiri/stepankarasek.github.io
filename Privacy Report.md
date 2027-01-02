@@ -5,10 +5,10 @@ permalink: /privacy-report/
 ---
 # Privacy Report
 
-## Third-party analytics
-On this website I use [Goatcounter](https://www.goatcounter.com). It is open source, simple, privacy-first analytics. It shows me how many people visited this website and from what country and what browser and more things like this. __There is no tracking across websites at all.__ I don't sell it to anyone.
+This is my personal blog. I only want to know how many people visit it and roughly what they use, so I count visits with GoatCounter. Your browser remembers whether you opened the date details, and GitHub, which hosts the website, logs IP addresses for security. More details are below.
 
-GoatCounter records the page you visit, where you came from, your browser, system, country, language and screen width. It does not store your IP address or set cookies. It uses your IP address and browser details to find your country and to recognize repeat visits for up to 8 hours. [More details](https://www.goatcounter.com/help/privacy).
+## Third-party analytics
+On this website I use [Goatcounter](https://www.goatcounter.com). It is open source, simple, privacy-first analytics. It shows me how many people visited this website and from what country and what browser and more things like this. __There is no tracking across websites at all.__ I don't sell it to anyone. More information about what GoatCounter collects is on [their website](https://www.goatcounter.com/help/privacy).
 
 ## Saved in your browser
 When you tap a date, this website saves your choice in your browser so the dates stay open or closed. It stays on your device and is not sent to me.
